@@ -1,5 +1,7 @@
 import org.springframework.stereotype.Service;
 import java.util.List;
+import com.tienda.online.model.Role;
+import com.tienda.online.repository.RoleRepository;
 
 @Service
 public class RoleService {

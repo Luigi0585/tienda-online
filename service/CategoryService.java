@@ -1,5 +1,7 @@
 import org.springframework.stereotype.Service;
 import java.util.List;
+import com.tienda.online.model.Categoria;
+import com.tienda.online.repository.CategoryRepository;
 
 @Service
 public class CategoryService {

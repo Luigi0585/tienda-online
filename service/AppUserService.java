@@ -1,5 +1,7 @@
 import org.springframework.stereotype.Service;
 import java.util.List;
+import com.tienda.online.model.AppUser;
+import com.tienda.online.repository.AppUserRepository;
 
 @Service
 public class AppUserService {

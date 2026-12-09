@@ -1,5 +1,7 @@
 import org.springframework.stereotype.Service;
 import java.util.List;
+import com.tienda.online.model.Tag;
+import com.tienda.online.repository.TagRepository;
 
 @Service
 public class TagService {

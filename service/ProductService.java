@@ -1,5 +1,7 @@
 import org.springframework.stereotype.Service;
 import java.util.List;
+import com.tienda.online.model.Product;
+import com.tienda.online.repository.ProductRepository;
 
 @Service
 public class ProductService {
