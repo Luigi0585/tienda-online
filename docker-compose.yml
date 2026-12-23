@@ -4,7 +4,7 @@ services:
     container_name: tienda-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_ROOT_PASSWORD: sassword67
       MYSQL_DATABASE: tienda_spring
     ports:
       - "3306:3306"
@@ -18,7 +18,7 @@ services:
     environment:
       PMA_HOST: mysql
       PMA_USER: root
-      PMA_PASSWORD: 1234
+      PMA_PASSWORD: sassword67
     ports:
       - "8081:80"
     depends_on:
