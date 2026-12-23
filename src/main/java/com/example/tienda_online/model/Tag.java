@@ -1,4 +1,4 @@
-package com.tienda.online.model;
+package com.example.tienda_online.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

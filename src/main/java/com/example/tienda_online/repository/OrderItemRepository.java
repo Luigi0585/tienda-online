@@ -1,6 +1,6 @@
-package com.tienda.online.repository;
+package com.example.tienda_online.repository;
 
-import com.tienda.online.model.OrderItem;
+import com.example.tienda_online.model.OrderItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

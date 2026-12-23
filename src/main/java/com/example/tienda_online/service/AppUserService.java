@@ -1,14 +1,16 @@
+package com.example.tienda_online.service;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
-import com.tienda.online.model.AppUser;
-import com.tienda.online.repository.AppUserRepository;
+import com.example.tienda_online.model.AppUser;
+import com.example.tienda_online.repository.AppUserRepository;
 
 @Service
 public class AppUserService {
 
     private final AppUserRepository repository;
 
-    public BrandService(AppUserRepository repository) {
+    public AppUserService(AppUserRepository repository) {
         this.repository = repository;
     }
 

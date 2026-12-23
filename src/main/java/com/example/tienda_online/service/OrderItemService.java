@@ -1,27 +1,29 @@
+package com.example.tienda_online.service;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
-import com.tienda.online.model.OrdenarItem;
-import com.tienda.online.repository.OrderItemRepository;
+import com.example.tienda_online.model.OrderItem;
+import com.example.tienda_online.repository.OrderItemRepository;
 
 @Service
 public class OrderItemService {
 
     private final OrderItemRepository repository;
 
-    public OrderService(OrderItemRepository repository) {
+    public OrderItemService(OrderItemRepository repository) {
         this.repository = repository;
     }
 
-    public List<OrdenarItem> obtenerTodos() {
+    public List<OrderItem> obtenerTodos() {
         return repository.findAll();
     }
 
-    public OrdenarItem obtenerPorId(Long id) {
+    public OrderItem obtenerPorId(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public OrdenarItem guardar(OrdenarItem ordenarItem) {
+    public OrderItem guardar(OrderItem ordenarItem) {
         return repository.save(ordenarItem);
     }
 

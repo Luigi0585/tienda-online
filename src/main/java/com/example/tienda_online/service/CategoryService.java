@@ -1,7 +1,9 @@
+package com.example.tienda_online.service;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
-import com.tienda.online.model.Categoria;
-import com.tienda.online.repository.CategoryRepository;
+import com.example.tienda_online.model.Category;
+import com.example.tienda_online.repository.CategoryRepository;
 
 @Service
 public class CategoryService {
@@ -12,16 +14,16 @@ public class CategoryService {
         this.repository = repository;
     }
 
-    public List<Categoria> obtenerTodos() {
+    public List<Category> obtenerTodos() {
         return repository.findAll();
     }
 
-    public Categoria obtenerPorId(Long id) {
+    public Category obtenerPorId(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public Categoria guardar(Categoria categoria) {
+    public Category guardar(Category categoria) {
         return repository.save(categoria);
     }
 

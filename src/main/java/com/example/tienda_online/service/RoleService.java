@@ -1,7 +1,9 @@
+package com.example.tienda_online.service;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
-import com.tienda.online.model.Role;
-import com.tienda.online.repository.RoleRepository;
+import com.example.tienda_online.model.Role;
+import com.example.tienda_online.repository.RoleRepository;
 
 @Service
 public class RoleService {
@@ -12,16 +14,16 @@ public class RoleService {
         this.repository = repository;
     }
 
-    public List<Rol> obtenerTodos() {
+    public List<Role> obtenerTodos() {
         return repository.findAll();
     }
 
-    public Rol obtenerPorId(Long id) {
+    public Role obtenerPorId(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public Rol guardar(Rol rol) {
+    public Role guardar(Role rol) {
         return repository.save(rol);
     }
 

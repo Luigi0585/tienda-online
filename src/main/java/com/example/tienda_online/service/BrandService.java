@@ -1,7 +1,9 @@
+package com.example.tienda_online.service;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
-import com.tienda.online.model.Marca;
-import com.tienda.online.repository.BrandRepository;
+import com.example.tienda_online.model.Brand;
+import com.example.tienda_online.repository.BrandRepository;
 
 @Service
 public class BrandService {
@@ -12,16 +14,16 @@ public class BrandService {
         this.repository = repository;
     }
 
-    public List<Marca> obtenerTodos() {
+    public List<Brand> obtenerTodos() {
         return repository.findAll();
     }
 
-    public Marca obtenerPorId(Long id) {
+    public Brand obtenerPorId(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public Marca guardar(Marca marca) {
+    public Brand guardar(Brand marca) {
         return repository.save(marca);
     }
 
