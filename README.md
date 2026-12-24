@@ -10,7 +10,7 @@ Usuario esperado: root
 Contraseña por defecto: sassword67 (configurable mediante la variable de entorno DB_PASSWORD).
 
 ### Levantar base de datos con Docker
-Se incluye un archivo `docker-compose.yml` en la raíz del proyecto para iniciar MySQL y phpMyAdmin (http://localhost:8081):
+Se incluye un archivo docker-compose.yml en la raíz del proyecto para iniciar MySQL y phpMyAdmin (http://localhost:8081):
 
 ```bash
 docker compose up -d
