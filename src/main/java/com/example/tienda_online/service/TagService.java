@@ -2,6 +2,8 @@ package com.example.tienda_online.service;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
+
+import com.example.tienda_online.exception.BusinessException;
 import com.example.tienda_online.model.Tag;
 import com.example.tienda_online.repository.TagRepository;
 
@@ -27,7 +29,14 @@ public class TagService {
         return repository.save(etiqueta);
     }
 
-    public void eliminar(Long id) {
-        repository.deleteById(id);
+    public void delete(Long id) {
+        Tag tag = repository.findById(id)
+                .orElseThrow(() -> new BusinessException("Etiqueta no encontrada"));
+
+        if (!tag.getProducts().isEmpty()) {
+            throw new BusinessException("No se puede eliminar la etiqueta porque tiene productos asociados");
+        }
+
+        repository.delete(tag);
     }
 }
