@@ -14,20 +14,20 @@ public class OrderItemService {
         this.repository = repository;
     }
 
-    public List<OrderItem> obtenerTodos() {
+    public List<OrderItem> findAll() {
         return repository.findAll();
     }
 
-    public OrderItem obtenerPorId(Long id) {
+    public OrderItem findById(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public OrderItem guardar(OrderItem ordenarItem) {
+    public OrderItem save(OrderItem ordenarItem) {
         return repository.save(ordenarItem);
     }
 
-    public void eliminar(Long id) {
+    public void delete(Long id) {
         repository.deleteById(id);
     }
 }

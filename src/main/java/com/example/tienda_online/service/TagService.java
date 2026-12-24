@@ -16,16 +16,16 @@ public class TagService {
         this.repository = repository;
     }
 
-    public List<Tag> obtenerTodos() {
+    public List<Tag> findAll() {
         return repository.findAll();
     }
 
-    public Tag obtenerPorId(Long id) {
+    public Tag findById(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public Tag guardar(Tag etiqueta) {
+    public Tag save(Tag etiqueta) {
         return repository.save(etiqueta);
     }
 

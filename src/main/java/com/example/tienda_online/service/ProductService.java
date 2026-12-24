@@ -14,20 +14,20 @@ public class ProductService {
         this.repository = repository;
     }
 
-    public List<Product> obtenerTodos() {
+    public List<Product> findAll() {
         return repository.findAll();
     }
 
-    public Product obtenerPorId(Long id) {
+    public Product findById(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public Product guardar(Product producto) {
+    public Product save(Product producto) {
         return repository.save(producto);
     }
 
-    public void eliminar(Long id) {
+    public void delete(Long id) {
         repository.deleteById(id);
     }
 }

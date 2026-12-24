@@ -14,20 +14,20 @@ public class RoleService {
         this.repository = repository;
     }
 
-    public List<Role> obtenerTodos() {
+    public List<Role> findAll() {
         return repository.findAll();
     }
 
-    public Role obtenerPorId(Long id) {
+    public Role findById(Long id) {
         // Si el id no existe, devolverá null
         return repository.findById(id).orElse(null);
     }
 
-    public Role guardar(Role rol) {
+    public Role save(Role rol) {
         return repository.save(rol);
     }
 
-    public void eliminar(Long id) {
+    public void delete(Long id) {
         repository.deleteById(id);
     }
 }
