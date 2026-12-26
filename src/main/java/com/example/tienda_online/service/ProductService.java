@@ -30,4 +30,20 @@ public class ProductService {
     public void delete(Long id) {
         repository.deleteById(id);
     }
+
+    // Método que resuelve los filtros de la vista.
+    public List<Product> filtrar(Long categoryId, String q) {
+        if (categoryId != null && q != null && !q.isBlank()) {
+            return repository.findByCategoryId(categoryId).stream()
+                    .filter(p -> p.getName().toLowerCase().contains(q.toLowerCase()))
+                    .toList();
+        }
+        if (categoryId != null) {
+            return repository.findByCategoryId(categoryId);
+        }
+        if (q != null && !q.isBlank()) {
+            return repository.findByNameContainingIgnoreCase(q);
+        }
+        return repository.findAll();
+    }
 }
