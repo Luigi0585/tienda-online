@@ -28,7 +28,7 @@ public class UserAdminController {
     @GetMapping
     public String list(Model model) {
         model.addAttribute("users", appUserService.findAll());
-        return "admin/usuarios/list";
+        return "admin/users/list";
     }
 
     // 2. Formulario para cambiar los roles de un usuario
@@ -41,7 +41,7 @@ public class UserAdminController {
         }
         model.addAttribute("user", user);
         model.addAttribute("allRoles", roleService.findAll());
-        return "admin/usuarios/form";
+        return "admin/users/form";
     }
 
     // 3. Guardar los roles seleccionados

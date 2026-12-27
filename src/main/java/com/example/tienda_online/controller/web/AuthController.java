@@ -23,13 +23,13 @@ public class AuthController {
 
     @GetMapping("/login")
     public String login() {
-        return "auth/login";
+        return "login";
     }
 
     @GetMapping("/registro")
     public String registerForm(Model model) {
         model.addAttribute("user", new AppUser());
-        return "auth/registro";
+        return "registro";
     }
 
     @PostMapping("/registro")
@@ -38,7 +38,7 @@ public class AuthController {
                            Model model,
                            RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
-            return "auth/registro";
+            return "registro";
         }
 
         try {
@@ -47,12 +47,12 @@ public class AuthController {
             return "redirect:/login";
         } catch (BusinessException e) {
             model.addAttribute("error", e.getMessage());
-            return "auth/registro";
+            return "registro";
         }
     }
 
     @GetMapping("/acceso-denegado")
     public String accessDenied() {
-        return "auth/acceso-denegado";
+        return "error/403";
     }
 }
