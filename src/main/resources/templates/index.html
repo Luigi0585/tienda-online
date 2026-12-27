@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org"
+      xmlns:sec="http://thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="p-5 mb-4 bg-light rounded-3 border">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold">Bienvenido a Tienda Spring</h1>
+            <p class="col-md-8 fs-5">
+                Explora nuestro catálogo de tecnología, filtra por categorías y realiza tus pedidos de forma rápida y segura.
+            </p>
+            <a th:href="@{/products}" class="btn btn-primary btn-lg">Ver Catálogo de Productos</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-outline-secondary btn-lg ms-2">Iniciar Sesión</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/pedidos/nuevo}" class="btn btn-success btn-lg ms-2">Hacer un Pedido</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
