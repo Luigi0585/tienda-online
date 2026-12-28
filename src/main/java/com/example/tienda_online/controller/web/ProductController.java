@@ -43,7 +43,7 @@ public class ProductController {
     public String list(@RequestParam(required = false) Long categoryId,
                        @RequestParam(required = false) String q,
                        Model model) {
-        model.addAttribute("products", productService.filtrar(categoryId, q));
+        model.addAttribute("products", productService.filtrar(categoryId, null, q));
         model.addAttribute("categories", categoryService.findAll());
         model.addAttribute("selectedCategoryId", categoryId);
         model.addAttribute("q", q);
