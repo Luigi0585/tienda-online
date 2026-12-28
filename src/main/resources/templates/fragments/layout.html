@@ -39,10 +39,10 @@
                 </li>
 
                 <!-- Opciones de compra para cualquier usuario autenticado (o CLIENTE) -->
-                <li class="nav-item" sec:authorize="isAuthenticated()">
+                <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
                     <a class="nav-link" th:href="@{/pedidos/nuevo}">Hacer Pedido</a>
                 </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
+                <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
                     <a class="nav-link" th:href="@{/pedidos/mis}">Mis Pedidos</a>
                 </li>
 

@@ -19,6 +19,7 @@
                     <th>Total</th>
                     <th>Estado</th>
                     <th>Detalle</th>
+                    <th>Cancelar</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,6 +42,15 @@
                     </td>
                     <td>
                         <a th:href="@{/pedidos/{id}(id=${order.id})}" class="btn btn-sm btn-info text-dark">Ver</a>
+                    </td>
+                    <td>
+                        <form th:if="${order.status.name() == 'PENDING'}"
+                              th:action="@{/pedidos/{id}/cancelar(id=${order.id})}"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('¿Seguro que deseas cancelar este pedido y devolver el stock?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Cancelar</button>
+                        </form>
+                        <span th:if="${order.status.name() != 'PENDING'}" class="text-muted">-</span>
                     </td>
                 </tr>
             </tbody>

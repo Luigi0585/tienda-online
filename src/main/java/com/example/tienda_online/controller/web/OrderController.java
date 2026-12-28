@@ -131,7 +131,7 @@ public class OrderController {
         return "redirect:/pedidos";
     }
 
-    // 7. Cancelar un pedido propio en estado PENDING
+    // 7. Cancelar un pedido en estado PENDING (CLIENTE si es suyo, o GESTOR/ADMIN)
     @PostMapping("/{id}/cancelar")
     public String cancelOrder(@PathVariable Long id,
                               Principal principal,
@@ -139,11 +139,14 @@ public class OrderController {
         Order order = orderService.findById(id);
         if (order == null) {
             redirectAttributes.addFlashAttribute("error", "El pedido no existe");
-            return "redirect:/pedidos/mis";
+            return "redirect:/";
         }
 
         AppUser currentUser = appUserService.findByUsername(principal.getName());
-        if (!order.getUser().getId().equals(currentUser.getId())) {
+        boolean isStaff = currentUser.getRoles().stream()
+                .anyMatch(r -> r.getName().equals("ADMIN") || r.getName().equals("GESTOR"));
+
+        if (!isStaff && !order.getUser().getId().equals(currentUser.getId())) {
             return "redirect:/acceso-denegado";
         }
 
@@ -153,6 +156,7 @@ public class OrderController {
         } catch (BusinessException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/pedidos/mis";
+
+        return isStaff ? "redirect:/pedidos" : "redirect:/pedidos/mis";
     }
 }
