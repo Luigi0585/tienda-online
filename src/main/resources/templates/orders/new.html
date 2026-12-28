@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo Pedido')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <h2 class="mb-3">Hacer un Nuevo Pedido</h2>
+    <p class="text-muted">Indica la cantidad deseada en los productos que quieras añadir al pedido.</p>
+
+    <form th:action="@{/pedidos/guardar}" method="post">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría / Marca</th>
+                        <th>Precio unitario</th>
+                        <th>Stock disponible</th>
+                        <th style="width: 150px;">Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="prod : ${products}">
+                        <td>
+                            <div class="fw-bold" th:text="${prod.name}"></div>
+                            <small class="text-muted" th:if="${prod.description != null}" th:text="${prod.description}"></small>
+                        </td>
+                        <td th:text="${prod.category.name + ' - ' + prod.brand.name}"></td>
+                        <td th:text="${#numbers.formatDecimal(prod.price, 1, 2) + ' €'}"></td>
+                        <td th:text="${prod.stock + ' uds.'}"></td>
+                        <td>
+                            <input type="hidden" name="productIds" th:value="${prod.id}">
+                            <input type="number" name="quantities" value="0" min="0"
+                                   th:max="${prod.stock}"
+                                   th:disabled="${prod.stock == 0}"
+                                   class="form-control">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <a th:href="@{/products}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success btn-lg">Confirmar Pedido</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

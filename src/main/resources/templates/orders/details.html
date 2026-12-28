@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle del Pedido')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0" th:text="${'Pedido #' + order.id}"></h4>
+            <span class="badge bg-light text-dark fs-6" th:text="${order.status}"></span>
+        </div>
+        <div class="card-body">
+            <p><strong>Cliente:</strong> <span th:text="${order.user.username}"></span> (<span th:text="${order.user.email}"></span>)</p>
+            <p><strong>Fecha:</strong> <span th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></span></p>
+
+            <table class="table table-bordered mt-3">
+                <thead class="table-light">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${order.items}">
+                        <td th:text="${item.product.name}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2) + ' €'}"></td>
+                        <td th:text="${#numbers.formatDecimal(item.unitPrice * item.quantity, 1, 2) + ' €'}"></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="table-secondary fw-bold">
+                        <td colspan="3" class="text-end">TOTAL:</td>
+                        <td th:text="${#numbers.formatDecimal(total, 1, 2) + ' €'}"></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <a href="javascript:history.back()" class="btn btn-secondary mt-2">Volver</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

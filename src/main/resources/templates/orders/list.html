@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gestión de Pedidos')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <h2 class="mb-3">Todos los Pedidos</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td class="fw-bold" th:text="${'#' + order.id}"></td>
+                    <td th:text="${order.user.username}"></td>
+                    <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${#numbers.formatDecimal(orderService.calcularTotal(order), 1, 2) + ' €'}"></td>
+                    <td>
+                        <form th:action="@{/pedidos/{id}/estado(id=${order.id})}" method="post" class="d-flex gap-2">
+                            <select name="status" class="form-select form-select-sm" style="width: auto;">
+                                <option th:each="st : ${statuses}"
+                                        th:value="${st}"
+                                        th:text="${st}"
+                                        th:selected="${st == order.status}">
+                                </option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Actualizar</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a th:href="@{/pedidos/{id}(id=${order.id})}" class="btn btn-sm btn-info text-dark">Ver</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
